@@ -38,6 +38,7 @@
     captionInput: document.getElementById("captionInput"),
     captionCount: document.getElementById("captionCount"),
     imagePreview: document.getElementById("imagePreview"),
+    videoPreview: document.getElementById("videoPreview"),
     dropZone: document.getElementById("dropZone"),
     saveButton: document.getElementById("saveButton"),
     formMessage: document.getElementById("formMessage"),
@@ -46,6 +47,8 @@
     backupMessage: document.getElementById("backupMessage"),
     lightbox: document.getElementById("lightbox"),
     lightboxImage: document.getElementById("lightboxImage"),
+    lightboxVideo: document.getElementById("lightboxVideo"),
+    lightboxMedia: document.querySelector(".lightbox-media"),
     lightboxCategory: document.getElementById("lightboxCategory"),
     lightboxCaption: document.getElementById("lightboxCaption"),
     lightboxUploader: document.getElementById("lightboxUploader"),
@@ -334,6 +337,10 @@
     };
   }
 
+  function isVideo(photo) {
+    return photo?.type?.startsWith("video/");
+  }
+
   function updateCounts() {
     const counts = {
       Semua: photos.length,
@@ -379,13 +386,23 @@
       card.dataset.id = photo.id;
       card.setAttribute(
         "aria-label",
-        `Buka foto ${photo.category}: ${photo.caption}`
+        `Buka ${isVideo(photo) ? "video" : "foto"} ${photo.category}: ${photo.caption}`
       );
 
-      const image = document.createElement("img");
-      image.src = getPhotoUrl(photo);
-      image.alt = photo.caption || `Foto kategori ${photo.category}`;
-      image.loading = "lazy";
+      const media = document.createElement(isVideo(photo) ? "video" : "img");
+      media.src = getPhotoUrl(photo);
+      media.setAttribute(
+        "aria-label",
+        photo.caption || `Media kategori ${photo.category}`
+      );
+      if (isVideo(photo)) {
+        media.muted = true;
+        media.playsInline = true;
+        media.preload = "metadata";
+      } else {
+        media.alt = photo.caption || `Foto kategori ${photo.category}`;
+        media.loading = "lazy";
+      }
 
       const copy = document.createElement("div");
       copy.className = "gallery-card-copy";
@@ -401,7 +418,7 @@
       const caption = document.createElement("p");
       caption.textContent = photo.caption;
       copy.append(top, caption);
-      card.append(image, copy);
+      card.append(media, copy);
       card.addEventListener("click", () => openLightbox(photo.id));
 
       const actions = document.createElement("div");
@@ -413,7 +430,7 @@
       downloadButton.textContent = "Simpan";
       downloadButton.setAttribute(
         "aria-label",
-        `Simpan foto ${photo.caption}`
+        `Simpan ${isVideo(photo) ? "video" : "foto"} ${photo.caption}`
       );
       downloadButton.addEventListener("click", () =>
         downloadPhoto(photo)
@@ -448,8 +465,24 @@
     if (!photo) return;
 
     currentPhotoId = id;
-    elements.lightboxImage.src = getPhotoUrl(photo);
-    elements.lightboxImage.alt = photo.caption || `Foto kategori ${photo.category}`;
+    const url = getPhotoUrl(photo);
+    elements.lightboxMedia.classList.toggle("has-video", isVideo(photo));
+    if (isVideo(photo)) {
+      elements.lightboxVideo.src = url;
+      elements.lightboxVideo.setAttribute(
+        "aria-label",
+        photo.caption || `Video kategori ${photo.category}`
+      );
+      elements.lightboxImage.removeAttribute("src");
+      elements.downloadPhotoButton.textContent = "Simpan video";
+    } else {
+      elements.lightboxImage.src = url;
+      elements.lightboxImage.alt =
+        photo.caption || `Foto kategori ${photo.category}`;
+      elements.lightboxVideo.pause();
+      elements.lightboxVideo.removeAttribute("src");
+      elements.downloadPhotoButton.textContent = "Simpan foto";
+    }
     elements.lightboxCategory.textContent = photo.category;
     elements.lightboxCaption.textContent = photo.caption;
     elements.lightboxUploader.textContent =
@@ -469,6 +502,10 @@
 
   function closeLightbox() {
     if (elements.lightbox.open) elements.lightbox.close();
+    elements.lightboxVideo.pause();
+    elements.lightboxVideo.removeAttribute("src");
+    elements.lightboxImage.removeAttribute("src");
+    elements.lightboxMedia.classList.remove("has-video");
     currentPhotoId = null;
   }
 
@@ -518,23 +555,35 @@
 
   function handleImagePreview(file) {
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
+    if (
+      !file.type.startsWith("image/") &&
+      !file.type.startsWith("video/")
+    ) {
       elements.formMessage.textContent =
-        "Pilih file gambar yang valid.";
+        "Pilih file gambar atau video yang valid.";
       elements.photoInput.value = "";
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
       elements.formMessage.textContent =
-        "Ukuran foto maksimal 15 MB.";
+        "Ukuran foto/video maksimal 15 MB.";
       elements.photoInput.value = "";
       return;
     }
 
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl = URL.createObjectURL(file);
-    elements.imagePreview.src = previewUrl;
-    elements.dropZone.classList.add("has-image");
+    const isVideoFile = file.type.startsWith("video/");
+    elements.imagePreview.removeAttribute("src");
+    elements.videoPreview.pause();
+    elements.videoPreview.removeAttribute("src");
+    elements.dropZone.classList.toggle("has-image", !isVideoFile);
+    elements.dropZone.classList.toggle("has-video", isVideoFile);
+    if (isVideoFile) {
+      elements.videoPreview.src = previewUrl;
+    } else {
+      elements.imagePreview.src = previewUrl;
+    }
     elements.formMessage.textContent = "";
   }
 
@@ -547,7 +596,7 @@
 
     if (!file || !caption || !category || !uploader) {
       elements.formMessage.textContent =
-        "Lengkapi foto, kategori, uploader, dan caption.";
+        "Lengkapi foto/video, kategori, uploader, dan caption.";
       return;
     }
 
@@ -576,7 +625,7 @@
       document.getElementById("galeri").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
       elements.formMessage.textContent =
-        `Gagal menyimpan foto: ${error.message}`;
+        `Gagal menyimpan media: ${error.message}`;
     } finally {
       elements.saveButton.disabled = false;
       elements.saveButton.textContent = "Simpan kenangan";
@@ -587,7 +636,10 @@
     elements.uploadForm.reset();
     elements.captionCount.textContent = "0";
     elements.dropZone.classList.remove("has-image");
+    elements.dropZone.classList.remove("has-video");
     elements.imagePreview.removeAttribute("src");
+    elements.videoPreview.pause();
+    elements.videoPreview.removeAttribute("src");
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl = null;
   }
@@ -597,14 +649,14 @@
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
       reader.onerror = () =>
-        reject(reader.error || new Error("Gagal membaca foto."));
+        reject(reader.error || new Error("Gagal membaca media."));
       reader.readAsDataURL(blob);
     });
   }
 
   function dataUrlToBlob(dataUrl) {
     return fetch(dataUrl).then((response) => {
-      if (!response.ok) throw new Error("Data foto cadangan tidak valid.");
+      if (!response.ok) throw new Error("Data media cadangan tidak valid.");
       return response.blob();
     });
   }

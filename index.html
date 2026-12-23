@@ -8,7 +8,7 @@
       content="Scrapbook digital pribadi untuk menyimpan kenangan bersama."
     />
     <title>Wadah Cinta — Scrapbook Digital</title>
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=12" />
   </head>
   <body>
     <div class="ambient ambient-one"></div>
@@ -153,7 +153,7 @@
           <div class="privacy-note">
             <span aria-hidden="true">⌁</span>
             <p>
-              Foto dan catatan disimpan aman di Supabase dan dapat dibuka
+              Foto/video dan catatan disimpan aman di Supabase dan dapat dibuka
               kembali dari perangkat lain setelah login.
             </p>
           </div>
@@ -165,15 +165,21 @@
               type="file"
               id="photoInput"
               name="photo"
-              accept="image/*"
+              accept="image/*,video/*"
               required
             />
             <div class="drop-content" id="dropContent">
               <span class="upload-icon">＋</span>
-              <strong>Pilih atau jatuhkan foto di sini</strong>
-              <small>Format gambar, maksimal 15 MB</small>
+              <strong>Pilih atau jatuhkan foto/video di sini</strong>
+              <small>Format gambar atau video, maksimal 15 MB</small>
             </div>
             <img id="imagePreview" alt="Pratinjau foto yang dipilih" />
+            <video
+              id="videoPreview"
+              controls
+              preload="metadata"
+              aria-label="Pratinjau video yang dipilih"
+            ></video>
           </label>
 
           <div class="form-grid">
@@ -391,6 +397,12 @@
         </button>
         <div class="lightbox-media">
           <img id="lightboxImage" alt="" />
+          <video
+            id="lightboxVideo"
+            controls
+            preload="metadata"
+            aria-label=""
+          ></video>
         </div>
         <div class="lightbox-copy">
           <span class="lightbox-category" id="lightboxCategory"></span>
@@ -418,6 +430,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=12"></script>
   </body>
 </html>
