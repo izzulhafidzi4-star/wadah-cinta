@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Scrapbook digital pribadi untuk menyimpan kenangan bersama."
+    />
+    <title>Wadah Cinta — Scrapbook Digital</title>
+    <link rel="stylesheet" href="styles.css?v=10" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#beranda" aria-label="Kembali ke beranda">
+        <span class="brand-mark" id="brandMark">W</span>
+        <span>Wadah Cinta</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#galeri">Galeri</a>
+        <a href="#unggah">Unggah</a>
+        <a href="#data">Cadangan</a>
+        <button class="settings-button" id="settingsButton" type="button">
+          Pengaturan
+        </button>
+        <button class="logout-button" id="logoutButton" type="button">
+          Keluar
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <div class="hero-copy">
+          <p class="eyebrow">SCRAPBOOK DIGITAL KITA</p>
+          <h1>Tempat kecil untuk<br /><em>kenangan besar.</em></h1>
+          <p class="hero-text">
+            Setiap tawa, perjalanan, dan momen sederhana tersimpan di sini—
+            sebagai rumah bagi cerita yang terus kita tulis bersama.
+          </p>
+
+          <div class="counter-card" aria-label="Hitung waktu kebersamaan">
+            <div class="counter-heading">
+              <span>Sudah bersama selama</span>
+              <button class="text-button" id="editDateButton" type="button">
+                Atur tanggal
+              </button>
+            </div>
+            <div class="counter-grid" id="counter">
+              <div><strong id="counterYears">0</strong><span>Tahun</span></div>
+              <div><strong id="counterMonths">0</strong><span>Bulan</span></div>
+              <div><strong id="counterDays">0</strong><span>Hari</span></div>
+              <div><strong id="counterHours">0</strong><span>Jam</span></div>
+            </div>
+            <p class="counter-date" id="counterDate">Mulai sejak —</p>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-heart">
+            <img
+              class="hero-photo"
+              id="heroPhotoImage"
+              alt="Foto bersama kami"
+              hidden
+            />
+            <span id="heroHeartSymbol">♡</span>
+            <p id="heroHeartText">bersama, selalu</p>
+          </div>
+          <span class="sparkle sparkle-one">✦</span>
+          <span class="sparkle sparkle-two">✦</span>
+        </div>
+      </section>
+
+      <section class="section chooser-section" id="pilih-bagian">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BERANDA KAMI</p>
+            <h2>Pilih bagian yang ingin dibuka</h2>
+          </div>
+          <p>Semua kenangan, cerita, dan cadangan tersedia dari sini.</p>
+        </div>
+
+        <div class="chooser-grid">
+          <a class="chooser-card" href="#galeri">
+            <span class="chooser-number">01</span>
+            <h3>Lihat Galeri</h3>
+            <p>Temukan kembali semua foto dan cerita yang telah disimpan.</p>
+            <span class="chooser-link">Buka galeri →</span>
+          </a>
+          <a class="chooser-card" href="#unggah">
+            <span class="chooser-number">02</span>
+            <h3>Tambah Kenangan</h3>
+            <p>Unggah foto baru beserta cerita di balik momen tersebut.</p>
+            <span class="chooser-link">Unggah sekarang →</span>
+          </a>
+          <a class="chooser-card" href="#data">
+            <span class="chooser-number">03</span>
+            <h3>Cadangan Data</h3>
+            <p>Ekspor atau impor backup untuk memindahkan kenangan.</p>
+            <span class="chooser-link">Kelola cadangan →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="galeri">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KOLEKSI KAMI</p>
+            <h2>Galeri Kenangan</h2>
+          </div>
+          <div class="gallery-heading-actions">
+            <p>Klik foto untuk membuka cerita di baliknya.</p>
+            <a class="button button-secondary" href="#unggah">
+              ＋ Unggah foto
+            </a>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori foto">
+          <button class="filter-button active" data-filter="Semua" type="button">
+            Kita <span id="countSemua">0</span>
+          </button>
+          <button class="filter-button" data-filter="Nayla" type="button">
+            Nayla <span id="countNayla">0</span>
+          </button>
+          <button class="filter-button" data-filter="Hafidzi" type="button">
+            Hafidzi <span id="countHafidzi">0</span>
+          </button>
+        </div>
+
+        <div class="gallery-status" id="galleryStatus" aria-live="polite"></div>
+        <div class="masonry" id="gallery"></div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">♡</div>
+          <h3>Galeri masih menunggu cerita pertama</h3>
+          <p>Unggah foto pertama kalian dan jadikan momen ini abadi.</p>
+          <a class="button button-secondary" href="#unggah">Unggah foto</a>
+        </div>
+      </section>
+
+      <section class="section upload-section" id="unggah">
+        <div class="upload-intro">
+          <p class="eyebrow">TAMBAH CERITA</p>
+          <h2>Simpan momen baru</h2>
+          <p>
+            Pilih foto, beri sedikit cerita, lalu simpan di Supabase.
+          </p>
+          <div class="privacy-note">
+            <span aria-hidden="true">⌁</span>
+            <p>
+              Foto dan catatan disimpan aman di Supabase dan dapat dibuka
+              kembali dari perangkat lain setelah login.
+            </p>
+          </div>
+        </div>
+
+        <form class="upload-form" id="uploadForm">
+          <label class="drop-zone" id="dropZone" for="photoInput">
+            <input
+              type="file"
+              id="photoInput"
+              name="photo"
+              accept="image/*"
+              required
+            />
+            <div class="drop-content" id="dropContent">
+              <span class="upload-icon">＋</span>
+              <strong>Pilih atau jatuhkan foto di sini</strong>
+              <small>Format gambar, maksimal 15 MB</small>
+            </div>
+            <img id="imagePreview" alt="Pratinjau foto yang dipilih" />
+          </label>
+
+          <div class="form-grid">
+            <label>
+              <span>Kategori foto</span>
+              <select id="categoryInput" name="category" required>
+                <option value="">Pilih kategori</option>
+                <option value="Nayla">Nayla</option>
+                <option value="Hafidzi">Hafidzi</option>
+                <option value="Kita">Kita</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Diunggah oleh</span>
+              <select id="uploaderInput" name="uploader" required>
+                <option value="">Pilih siapa</option>
+                <option value="Hafidzi">Hafidzi</option>
+                <option value="Nayla">Nayla</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>Caption / cerita di balik foto</span>
+            <textarea
+              id="captionInput"
+              name="caption"
+              rows="4"
+              maxlength="600"
+              placeholder="Tuliskan cerita singkat, tanggal, atau catatan momen..."
+              required
+            ></textarea>
+            <small class="character-count"><span id="captionCount">0</span>/600</small>
+          </label>
+
+          <p class="sensitive-note">
+            Hindari menuliskan informasi pribadi sensitif, seperti alamat,
+            nomor identitas, atau data rahasia, pada caption.
+          </p>
+
+          <button class="button button-primary" id="saveButton" type="submit">
+            Simpan kenangan
+          </button>
+          <p class="form-message" id="formMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="section backup-section" id="data">
+        <div>
+          <p class="eyebrow">PENYIMPANAN SUPABASE</p>
+          <h2>Cadangkan kenangan kalian</h2>
+          <p>
+            Data tersimpan di Supabase dan dapat dibuka dari perangkat lain
+            setelah login. Ekspor backup untuk menyimpan salinan tambahan.
+          </p>
+        </div>
+
+        <div class="backup-actions">
+          <button class="button button-secondary" id="exportButton" type="button">
+            Ekspor cadangan JSON
+          </button>
+          <label class="button button-ghost" for="importInput">
+            Impor cadangan JSON
+          </label>
+          <input
+            class="visually-hidden"
+            type="file"
+            id="importInput"
+            accept=".json,application/json"
+          />
+          <p id="backupMessage" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Dibuat dengan hangat untuk dua hati yang tumbuh bersama.</p>
+      <span>Wadah Cinta · Scrapbook Digital</span>
+    </footer>
+
+    <dialog class="date-dialog" id="dateDialog">
+      <form method="dialog" id="dateForm">
+        <button class="dialog-close" value="cancel" aria-label="Tutup">×</button>
+        <p class="eyebrow">TANGGAL MULAI</p>
+        <h2>Sejak kapan kita bersama?</h2>
+        <label>
+          <span>Tanggal dan waktu</span>
+          <input type="datetime-local" id="startDateInput" required />
+        </label>
+        <button class="button button-primary" value="save" type="submit">
+          Simpan tanggal
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="date-dialog settings-dialog" id="settingsDialog">
+      <form id="settingsForm">
+        <button
+          class="dialog-close"
+          id="settingsClose"
+          type="button"
+          aria-label="Tutup"
+        >
+          ×
+        </button>
+        <p class="eyebrow">PENGATURAN TAMPILAN</p>
+        <h2>Ganti tampilan Wadah Cinta</h2>
+
+        <label>
+          <span>Logo paling atas</span>
+          <input
+            type="file"
+            id="logoInput"
+            accept="image/*"
+          />
+          <small>Gunakan gambar persegi, maksimal 5 MB.</small>
+        </label>
+
+        <div class="settings-crop-editor" id="logoCropEditor">
+          <div class="settings-crop-stage settings-logo-stage" id="logoCropStage">
+            <img
+              class="settings-preview settings-logo-preview"
+              id="logoPreview"
+              alt="Pratinjau logo"
+            />
+          </div>
+          <div class="settings-crop-controls">
+            <label>
+              <span>Zoom logo</span>
+              <input id="logoZoom" type="range" min="1" max="3" step="0.05" value="1" />
+            </label>
+            <label>
+              <span>Posisi kiri-kanan</span>
+              <input id="logoPositionX" type="range" min="0" max="100" step="1" value="50" />
+            </label>
+            <label>
+              <span>Posisi atas-bawah</span>
+              <input id="logoPositionY" type="range" min="0" max="100" step="1" value="50" />
+            </label>
+            <button class="text-button crop-reset" id="logoCropReset" type="button">
+              Atur ulang posisi logo
+            </button>
+          </div>
+        </div>
+
+        <label>
+          <span>Foto di lingkaran tengah</span>
+          <input
+            type="file"
+            id="heroPhotoInput"
+            accept="image/*"
+          />
+          <small>Gunakan foto persegi atau potrait, maksimal 5 MB.</small>
+        </label>
+
+        <div class="settings-crop-editor" id="heroCropEditor">
+          <div class="settings-crop-stage settings-hero-stage" id="heroCropStage">
+            <img
+              class="settings-preview settings-hero-preview"
+              id="heroPhotoPreview"
+              alt="Pratinjau foto tengah"
+            />
+          </div>
+          <div class="settings-crop-controls">
+            <label>
+              <span>Zoom foto tengah</span>
+              <input id="heroZoom" type="range" min="1" max="3" step="0.05" value="1" />
+            </label>
+            <label>
+              <span>Posisi kiri-kanan</span>
+              <input id="heroPositionX" type="range" min="0" max="100" step="1" value="50" />
+            </label>
+            <label>
+              <span>Posisi atas-bawah</span>
+              <input id="heroPositionY" type="range" min="0" max="100" step="1" value="50" />
+            </label>
+            <button class="text-button crop-reset" id="heroCropReset" type="button">
+              Atur ulang posisi foto
+            </button>
+          </div>
+        </div>
+
+        <label>
+          <span>Tulisan di bawah foto tengah</span>
+          <input
+            type="text"
+            id="heroTextInput"
+            maxlength="60"
+            value="bersama, selalu"
+          />
+        </label>
+
+        <p class="form-message" id="settingsMessage" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">
+          Simpan pengaturan
+        </button>
+        <button
+          class="button button-ghost settings-reset"
+          id="settingsReset"
+          type="button"
+        >
+          Kembalikan tampilan awal
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox">
+      <div class="lightbox-shell">
+        <button class="lightbox-close" id="lightboxClose" type="button">
+          ×
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button">
+          ‹
+        </button>
+        <div class="lightbox-media">
+          <img id="lightboxImage" alt="" />
+        </div>
+        <div class="lightbox-copy">
+          <span class="lightbox-category" id="lightboxCategory"></span>
+          <p id="lightboxCaption"></p>
+          <div class="lightbox-meta">
+            <span id="lightboxUploader"></span>
+            <span id="lightboxDate"></span>
+          </div>
+          <button
+            class="download-button"
+            id="downloadPhotoButton"
+            type="button"
+          >
+            Simpan foto
+          </button>
+          <button class="delete-button" id="deletePhotoButton" type="button">
+            Hapus foto ini
+          </button>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button">
+          ›
+        </button>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=10"></script>
+  </body>
+</html>

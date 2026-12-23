@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login Wadah Cinta" />
+    <title>Login — Wadah Cinta</title>
+    <link rel="stylesheet" href="styles.css?v=10" />
+  </head>
+  <body class="login-page">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="login-shell">
+      <section class="login-card">
+        <div class="login-brand">
+          <span class="brand-mark">W</span>
+          <span>Wadah Cinta</span>
+        </div>
+        <p class="eyebrow">RUANG PRIBADI KAMI</p>
+        <h1>Masuk untuk<br /><em>membuka kenangan.</em></h1>
+        <p class="login-intro">
+          Halaman ini khusus untuk kami berdua. Masukkan nama pengguna dan
+          kata sandi untuk melanjutkan.
+        </p>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>Nama pengguna</span>
+            <input
+              id="usernameInput"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <label>
+            <span>Kata sandi</span>
+            <input
+              id="passwordInput"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <button class="button button-primary" type="submit">
+            Masuk ke Wadah Cinta
+          </button>
+          <p id="loginMessage" class="login-message" aria-live="polite"></p>
+        </form>
+
+        <p class="login-security-note">
+          Login menggunakan autentikasi Supabase. Gunakan password yang kuat
+          dan jangan membagikannya kepada orang lain.
+        </p>
+      </section>
+
+      <div class="login-art" aria-hidden="true">
+        <span class="login-heart">♡</span>
+        <p>dua hati,<br />satu cerita.</p>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>
